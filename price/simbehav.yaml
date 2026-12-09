@@ -1,0 +1,9 @@
+target: simbehav
+unit: um2
+metric: um2
+base:
+  fixed: 0.0
+margin: 0.0
+corner:
+  pdk: simbehav
+  freq_mhz: 100

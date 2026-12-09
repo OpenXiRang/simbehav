@@ -1,0 +1,22 @@
+name: simbehav
+version: 0.1.0
+spec: '2.0'
+kind: target
+lang:
+- bsv
+provides:
+- tech.sram
+- tech.pad
+- tech.clk
+- tech.pwr
+- tech.phy
+- tech.flow
+deps:
+  xrabi: ^0.1
+identity:
+  slug: simbehav-openxirang-target
+  display_name: Behavioral Simulation and Formal Target Provider
+  summary: Zero-PDK behavioral TechABI provider and zero-cost PriceABI baseline for
+    fast simulation and SMT proofs.
+  category: infrastructure
+  maturity: simulated

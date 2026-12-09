@@ -1,0 +1,127 @@
+package SimBehavTech;
+
+import Vector::*;
+import RegIf::*;
+import Pad::*;
+import TechAbi::*;
+
+// Behavioral register array with byte-write strobes.
+module mkSimBehavSram#(Integer depth)(TechSramIfc#(aw, dw))
+    provisos (Mul#(TDiv#(dw, 8), 8, dw), Add#(1, _a, aw));
+  Vector#(64, Reg#(Bit#(dw))) mem <- replicateM(mkReg(0));
+  Reg#(Bool)     rV <- mkReg(False);
+  Reg#(Bit#(dw)) rD <- mkReg(0);
+  Wire#(Bool)               inV <- mkDWire(False);
+  Wire#(TechSramReq#(aw, dw)) inR <- mkDWire(unpack(0));
+
+  rule step;
+    if (inV) begin
+      Bit#(TAdd#(6, aw)) extA = {6'b0, inR.addr};
+      Bit#(6) idx = truncate(extA) & fromInteger((depth > 64 ? 64 : depth) - 1);
+      Bit#(dw) oldD = mem[idx];
+      if (inR.write) begin
+        mem[idx] <= applyStrb(oldD, inR.wdata, inR.wstrb);
+        rD <= oldD;
+      end else begin
+        rD <= oldD;
+      end
+      rV <= True;
+    end else begin
+      rV <= False;
+    end
+  endrule
+
+  method Action req(Bool valid, TechSramReq#(aw, dw) r);
+    inV <= valid;
+    inR <= r;
+  endmethod
+  method Bool     ready  = True;
+  method Bool     rvalid = rV;
+  method Bit#(dw) rdata  = rD;
+endmodule
+
+module mkSimBehavPad(TechPadIfc#(n));
+  Reg#(Bit#(n)) loopData <- mkReg(0);
+  Wire#(Bit#(n)) wIe  <- mkDWire(0);
+  Wire#(Bit#(n)) wOe  <- mkDWire(0);
+  Wire#(Bit#(n)) wPu  <- mkDWire(0);
+  Wire#(Bit#(n)) wOut <- mkDWire(0);
+
+  rule upd;
+    Bit#(n) nextV = 0;
+    for (Integer i = 0; i < valueOf(n); i = i + 1) begin
+      Bool oe = (wOe[i] == 1);
+      Bool ie = (wIe[i] == 1);
+      Bool pu = (wPu[i] == 1);
+      nextV[i] = ie ? (oe ? wOut[i] : (pu ? 1'b1 : 1'b0)) : 1'b0;
+    end
+    loopData <= nextV;
+  endrule
+
+  method Action drive(PadCtl#(n) ctl, Bit#(n) outData);
+    wIe  <= ctl.ie;
+    wOe  <= ctl.oe;
+    wPu  <= ctl.pu;
+    wOut <= outData;
+  endmethod
+  method Bit#(n) padIn = loopData;
+endmodule
+
+module mkSimBehavClk#(Integer lockCycles)(TechClkIfc);
+  Reg#(Bit#(8)) divR   <- mkReg(1);
+  Reg#(Bool)    bypR   <- mkReg(False);
+  Reg#(UInt#(8)) cntR  <- mkReg(0);
+  Wire#(Bit#(8)) wDiv  <- mkDWire(1);
+  Wire#(Bool)    wByp  <- mkDWire(False);
+
+  rule tick;
+    divR <= (wDiv == 0) ? 1 : wDiv;
+    bypR <= wByp;
+    if (wByp)
+      cntR <= fromInteger(lockCycles);
+    else if (cntR < fromInteger(lockCycles))
+      cntR <= cntR + 1;
+  endrule
+
+  method Action setDiv(Bit#(8) div, Bool bypass);
+    wDiv <= div;
+    wByp <= bypass;
+  endmethod
+  method Bool    locked = bypR || (cntR >= fromInteger(lockCycles));
+  method Bit#(8) curDiv = divR;
+endmodule
+
+module mkSimBehavPwr(TechPwrIfc);
+  Reg#(Bool) ackR <- mkReg(False);
+  Wire#(Bool) wReq <- mkDWire(False);
+
+  rule upd;
+    ackR <= wReq;
+  endrule
+
+  method Action ctrl(Bool pwrReq, Bool isoEn, Bool retEn);
+    wReq <= pwrReq && !isoEn;
+  endmethod
+  method Bool pwrAck = ackR;
+endmodule
+
+module mkSimBehavPhy(TechPhyIfc);
+  Reg#(Bool) rdyR  <- mkReg(False);
+  Reg#(Bool) linkR <- mkReg(False);
+  Wire#(Bool) wTx  <- mkDWire(False);
+  Wire#(Bool) wRx  <- mkDWire(False);
+
+  rule upd;
+    rdyR  <= wTx || wRx;
+    linkR <= wTx && wRx;
+  endrule
+
+  method Action laneCtrl(Bool txEn, Bool rxEn, Bit#(4) mode);
+    wTx <= txEn;
+    wRx <= rxEn;
+  endmethod
+  method Bool laneReady = rdyR;
+  method Bool linkUp    = linkR;
+endmodule
+
+endpackage
