@@ -7,3 +7,148 @@ margin: 0.0
 corner:
   pdk: simbehav
   freq_mhz: 100
+entries:
+  xrabi:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  xrchan:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  xrmath:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  xrtrust:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  xrphy:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  amba:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  xbar:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  bridge:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  busprobe:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  noc:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  rvcore:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  xrsubsys:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  sram:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  aclint:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  gpio:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  uart:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  timer:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  pwm:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  wdt:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  spi:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  i2c:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  rtc:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  pinmux:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  crc:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  mbox:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  rng:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  dma:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  aplic:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  imsic:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  can:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  qei:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  onew:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  ps2:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  rcu:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  pmu:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  ainfo:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
