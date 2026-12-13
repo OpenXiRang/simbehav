@@ -152,3 +152,363 @@ entries:
     base:
       fixed: 0.0
     source: behavioral zero-silicon model
+  aacore:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  acpi:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  adc:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  alerthdl:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  apic:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  audio:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  avalon:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  cache:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  cohdir:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  cordic:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  crypto:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  cvfpu:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  cxl:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  dac:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  ddrc:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  dvp:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  efuse:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  ela:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  erouter:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  espi:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  eswitch:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  eth:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  etherbone:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  evunit:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  fec:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  fft:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  fir:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  gic:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  gzip:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  hazard3:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  hda:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  hdmi:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  hwpe:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  hyperbus:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  iommu:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  iopmp:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  ipmi:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  iso7816:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  jesd204:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  jpeg:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  keymgr:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  kianv:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  lacore:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  lcctrl:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  lcdc:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  lpic:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  mil1553:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  mipi:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  mpcore:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  nand:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  nopp:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  npu:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  nvme:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  obi:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  otbn:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  pattgen:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  pcie:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  pflash:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  picorv32:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  pqc:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  puf:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  qmem:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  rocc:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  rom:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  rvdbg:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  rvtrace:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  sata:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  scsi:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  sdhci:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  sdram:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  serdes:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  simdev:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  spacewire:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  spis:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  syscon:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  tdc:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  tilelink:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  tiny-gpu:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  tinyqv:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  tpm:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  tsi:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  typec:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  ucie:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  ufs:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  usb:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  virtio:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  whisper:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  wishbone:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  xxcore:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  yolo26n:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
