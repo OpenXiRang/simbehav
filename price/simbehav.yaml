@@ -512,3 +512,43 @@ entries:
     base:
       fixed: 0.0
     source: behavioral zero-silicon model
+  isp:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  blitter:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  dsi:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  edp:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  opi:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  lpddr4:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  hrpwm:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  sinc3:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  canxl:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  dcls:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
