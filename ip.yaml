@@ -5,6 +5,7 @@ kind: target
 layer: X-Target
 lang:
 - bsv
+- bh
 identity:
   slug: simbehav-openxirang-target
   display_name: Behavioral Simulation and Formal Target Provider
@@ -18,6 +19,11 @@ provides:
 - tech.clk
 - tech.pwr
 - tech.phy
+- tech.phy.oversample
+- tech.phy.lvds_io
+- tech.phy.hard_serdes
+- tech.phy.ddr_dfi
+- tech.analog.stdcell_synth
 - tech.flow
 deps:
   xrabi: ^0.1

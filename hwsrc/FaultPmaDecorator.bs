@@ -1,0 +1,44 @@
+package FaultPmaDecorator(
+  FaultPmaIfc(..),
+  mkFaultPmaDecorator
+) where
+
+import SerdesAbi
+
+-- Transparent fault-injecting decorator around PmaLaneIfc for jitter/BER/polarity tests.
+interface FaultPmaIfc w =
+  lane      :: PmaLaneIfc w
+  injectXor :: Bit w -> Action {-# always_ready, always_enabled #-}
+  flipPol   :: Bool -> Action {-# always_ready, always_enabled #-}
+  slipDrop  :: Bool -> Action {-# always_ready, always_enabled #-}
+
+mkFaultPmaDecorator :: (IsModule m c, Add _a 1 w) => m (FaultPmaIfc w)
+mkFaultPmaDecorator = module
+  txBuf   :: Reg (Bit w)      <- mkReg 0
+  txIdle  :: Reg Bool         <- mkReg True
+  rxBuf   :: Reg (Bit w)      <- mkReg 0
+  rxVal   :: Reg Bool         <- mkReg False
+  polR    :: Reg Bool         <- mkReg False
+  eqR     :: Reg (Bit 4)      <- mkReg 0
+  lbR     :: Reg LoopbackMode <- mkReg LbNone
+  xorW    :: Wire (Bit w)     <- mkDWire 0
+  flipW   :: Wire Bool        <- mkDWire False
+  dropW   :: Wire Bool        <- mkDWire False
+
+  interface
+    lane =
+      interface PmaLaneIfc
+        tx_data       = txBuf
+        tx_elecidle   = txIdle
+        rx_data d     = action
+          let base = if lbR == LbNearEndPma then txBuf else d
+              inv  = if (polR /= flipW) then invert base else base
+          if not dropW then rxBuf := inv ^ xorW else noAction
+        rx_valid v    = action rxVal := (if dropW then False else v)
+        rx_cdr_lock   = not dropW
+        rx_polarity p = action polR := p
+        eq_ctrl e     = action eqR := e
+        loopback m    = action lbR := m
+    injectXor m = action xorW := m
+    flipPol f   = action flipW := f
+    slipDrop s  = action dropW := s
