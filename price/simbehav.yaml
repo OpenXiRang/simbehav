@@ -552,3 +552,11 @@ entries:
     base:
       fixed: 0.0
     source: behavioral zero-silicon model
+  acmp:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model
+  ble:
+    base:
+      fixed: 0.0
+    source: behavioral zero-silicon model

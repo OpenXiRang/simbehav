@@ -3,6 +3,7 @@ package SimBehavTechTb;
 import RegIf::*;
 import Pad::*;
 import TechAbi::*;
+import RfAbi::*;
 import SimBehavTech::*;
 
 (* synthesize *)
@@ -13,6 +14,15 @@ module mkSimBehavTechTb(Empty);
   TechPwrIfc          pwr  <- mkSimBehavPwr;
   TechPhyIfc          phy  <- mkSimBehavPhy;
 
+  TechBgrIfc              bgr    <- mkSimBehavBgr;
+  TechPorIfc              por    <- mkSimBehavPor;
+  TechCompIfc             cmp    <- mkSimBehavComp;
+  TechSarFrontendIfc#(12) sar    <- mkSimBehavSarFrontend;
+  TechDacFrontendIfc#(12) dac    <- mkSimBehavDacFrontend;
+  TechLnaIfc              lna    <- mkSimBehavLna;
+  TechMixerIfc            mix    <- mkSimBehavMixer;
+  TechVcoPllIfc           vco    <- mkSimBehavVcoPll;
+  TechPaIfc               pa     <- mkSimBehavPa;
   Reg#(Bit#(4)) st <- mkReg(0);
 
   rule drive;
@@ -30,6 +40,16 @@ module mkSimBehavTechTb(Empty);
     clk.setDiv(4, False);
     pwr.ctrl(True, False, False);
     phy.laneCtrl(True, True, 0);
+    bgr.enable(True, 4'd8);
+    por.porThreshold(2'd1);
+    cmp.configure(True, 6'd16, True, False);
+    sar.driveDac(False, 12'h100, 4'd0);
+    dac.driveCode(True, 12'h555);
+    lna.ctrl(True, 3'd2, False);
+    mix.ctrl(True, True, 4'd4);
+    vco.tune(True, 8'h40, 4'd2);
+    pa.ctrl(True, 4'd8, False);
+
 
     if (st == 0)
       sram.req(True, TechSramReq { addr: 8'h03, write: True, wdata: 32'hCAFE_5A5A, wstrb: 4'hF });
@@ -51,6 +71,14 @@ module mkSimBehavTechTb(Empty);
       end
       if (!clk.locked || clk.curDiv != 4 || !pwr.pwrAck || !phy.linkUp) begin
         $display("FAIL SimBehav Clk/Pwr/Phy check");
+        $finish(1);
+      end
+      if (!bgr.bgrReady || bgr.vrefMv != 12'd1200 || !por.porResetN || !cmp.compOut || !sar.compDecision || !dac.dacReady) begin
+        $display("FAIL SimBehav AMS check");
+        $finish(1);
+      end
+      if (!lna.locked || !mix.ready || !vco.pllLocked || !pa.paReady || pa.vswrFault) begin
+        $display("FAIL SimBehav RF check");
         $finish(1);
       end
       $display("PASS SimBehavTechTb: TechAbi sockets verified");

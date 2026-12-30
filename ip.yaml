@@ -25,6 +25,7 @@ provides:
 - tech.phy.hard_serdes
 - tech.phy.ddr_dfi
 - tech.analog.stdcell_synth
+- tech.rf.sige_frontend
 - tech.flow
 deps:
   xrabi: ^0.1
