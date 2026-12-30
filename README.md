@@ -16,7 +16,7 @@
 
 ### Capabilities
 
-`provides`: `tech.sram`, `tech.pad`, `tech.clk`, `tech.pwr`, `tech.phy`, `tech.flow`.
+`provides`: `tech.sram`, `tech.pad`, `tech.clk`, `tech.pwr`, `tech.phy`, `tech.analog.stdcell_synth`, `tech.rf.sige_frontend`, `tech.flow` (`138` zero-silicon PriceABI entries).
 
 ### Usage
 
